@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+// Cargar posts simples desde content/posts (estático)
+const posts = await Astro.glob('../content/posts/*.md');
+posts.sort((a,b)=> new Date(b.frontmatter.date) - new Date(a.frontmatter.date));
+---
+<Base title="Inicio — sIA">
+  <section style="display:flex;gap:24px;align-items:flex-start">
+    <div style="flex:1">
+      <h2>Últimas noticias</h2>
+      {posts.length === 0 ? <p>No hay posts aún. La automatización debe insertar archivos en <code>content/posts</code>.</p> : (
+        posts.map(p => (
+          <article class="card" style="padding:16px;margin-bottom:12px">
+            <h3><a href={p.url}>{p.frontmatter.title}</a></h3>
+            <p style="color:#666;margin:8px 0">{p.frontmatter.description}</p>
+            <small style="color:#999">{new Date(p.frontmatter.date).toLocaleString()}</small>
+          </article>
+        ))
+      )}
+    </div>
+    <aside style="width:260px">
+      <div class="card" style="padding:12px;margin-bottom:12px">
+        <h4>Tendencias LATAM</h4>
+        <p id="trends">La automatización puede rellenar esto con Google Trends.</p>
+      </div>
+      <div class="card" style="padding:12px">
+        <h4>Suscríbete</h4>
+        <p>Próximamente: newsletter diario con lo más relevante en IA.</p>
+        <button class="button">Suscribirme</button>
+      </div>
+    </aside>
+  </section>
+</Base>

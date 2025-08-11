@@ -1,0 +1,1 @@
+Aquí están los assets: logo.png (tu logo) y paleta.jpg (paleta de colores).

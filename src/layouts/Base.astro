@@ -1,0 +1,41 @@
+---
+const { title } = Astro.props;
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title ? `${title} — sIA` : 'sIA'}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+      :root{
+        --rosa:#f98e9d;
+        --teal:#00b5ad;
+        --verde-oscuro:#00695c;
+        --rosa-claro:#f3d4e6;
+        --texto:#0d0d0d;
+      }
+      body{font-family:Inter, system-ui, Arial, sans-serif; color:var(--texto); margin:0; background:#fff;}
+      header{display:flex;align-items:center;gap:12px;padding:16px;border-bottom:1px solid #eee}
+      .logo{height:48px}
+      .container{max-width:980px;margin:24px auto;padding:0 16px}
+      .card{border-radius:8px;overflow:hidden;border:1px solid #eee;background:#fff}
+      a{color:var(--teal);text-decoration:none}
+      .button{background:var(--rosa);color:white;padding:8px 12px;border-radius:6px;border:none}
+    </style>
+  </head>
+  <body>
+    <header>
+      <img src="/assets/logo.png" alt="sIA logo" class="logo" />
+      <h1 style="margin:0;font-size:18px">sIA <small style="font-weight:300;color:#666">— IA & innovación LATAM</small></h1>
+    </header>
+    <main class="container">
+      <slot/>
+    </main>
+    <footer style="text-align:center;padding:24px;color:#777;border-top:1px solid #f0f0f0">
+      © {new Date().getFullYear()} sIA — Noticias de IA en Latinoamérica. Política de privacidad • Contacto
+    </footer>
+  </body>
+</html>
